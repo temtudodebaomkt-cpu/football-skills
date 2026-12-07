@@ -15,18 +15,19 @@
 <header class="top">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 9l7 5-2.6 8.3h-8.8L13 14z" fill="currentColor"/><path d="M20 9V3M27 14l6-2M24.4 22.3l4 5.7M15.6 22.3l-4 5.7M13 14l-6-2" stroke="currentColor" stroke-width="2"/></svg>
-    <div><b>FOOTBALL SKILLS</b><small>PESQUISA · STORIES</small></div>
+    <div><b>FOOTBALL SKILLS</b><small>REELS · TIKTOK · TELEGRAM</small></div>
   </div>
-  <div class="storage"><span id="quotaText">—</span></div>
+  <div class="storage"><span id="topCount">—</span></div>
 </header>
 
 <main>
+  <!-- ============ BUSCAR ============ -->
   <section class="view active" id="v-search">
-    <div id="setupHint"></div>
     <button class="pacotao" id="btnPacotao">
       <span class="pk-ball" aria-hidden="true"></span>
-      <span><b>GERAR PACOTÃO DE FUTEBOL</b><small>50 vídeos · Endrick, Yamal, Raphinha, Vini Jr, Neymar, Mbappé</small></span>
+      <span><b>GERAR PACOTÃO DE FUTEBOL</b><small>Meta de 50 vídeos · Endrick, Yamal, Raphinha, Vini Jr, Neymar, Mbappé</small></span>
     </button>
+    <div id="mission"></div>
 
     <div class="searchbar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -37,60 +38,76 @@
     <h2>Jogadores <small id="selCount"></small></h2>
     <div class="players scroll-x" id="players"></div>
 
-    <h2>Categorias</h2>
+    <h2>Tipo de vídeo</h2>
     <div class="chips" id="cats"></div>
 
-    <details class="filters" id="filters">
-      <summary>Filtros <small id="filterSummary"></small></summary>
-      <div class="f-row"><label>Quantidade</label><div class="seg" data-f="count"><button data-v="10">10</button><button data-v="20">20</button><button data-v="50">50</button></div></div>
-      <div class="f-row"><label>Fontes</label><div class="chips small" id="srcChips"></div></div>
-      <div class="f-row"><label>Duração <output id="durOut">10–90 s</output></label>
-        <div class="dual"><input type="range" id="minDur" min="5" max="90" step="5" value="10"><input type="range" id="maxDur" min="10" max="180" step="5" value="90"></div></div>
-      <div class="f-row"><label>Período</label><div class="seg" data-f="period"><button data-v="any">Qualquer</button><button data-v="mes">30 dias</button><button data-v="recentes">90 dias</button><button data-v="ano">1 ano</button></div></div>
-      <div class="f-row"><label>Música da edição</label><div class="seg" data-f="music"><button data-v="">Todas</button><button data-v="funk">Funk</button><button data-v="phonk">Phonk</button><button data-v="trap">Trap</button></div></div>
-      <label class="switch"><input type="checkbox" id="vertical"><span></span> Somente vertical 9:16</label>
-      <label class="switch"><input type="checkbox" id="hd"><span></span> Somente HD</label>
-      <p class="note">Palavrões, música explícita, apostas e conteúdo impróprio são sempre filtrados.</p>
-    </details>
+    <div class="tipbox">
+      <b>Achou um vídeo bom?</b> Toque em <b>Compartilhar</b> no Instagram, TikTok ou Telegram e escolha <b>Football Skills</b>: ele entra direto na Fila. Também dá para copiar o link e colar na Fila.
+    </div>
 
-    <button class="cta" id="btnSearch">PESQUISAR</button>
-    <div id="searchState"></div>
-    <div class="results" id="results"></div>
-    <div id="platformLinks"></div>
+    <div id="shortcuts"></div>
   </section>
 
-  <section class="view" id="v-list">
-    <h1>Minha lista</h1>
-    <p class="note">Vídeos salvos com ★. Toque em <b>Abrir</b> e depois em <b>Compartilhar → Instagram → Stories</b>.</p>
-    <div id="myList"></div>
+  <!-- ============ FILA ============ -->
+  <section class="view" id="v-queue">
+    <h1>Fila de downloads</h1>
+    <div class="form">
+      <label>Cole um ou vários links (Reels, TikTok ou Telegram)
+        <textarea id="links" rows="3" placeholder="https://www.instagram.com/reel/…&#10;https://www.tiktok.com/@…/video/…&#10;https://t.me/canal/123"></textarea></label>
+      <div class="row2">
+        <label>Jogador<select id="linkPlayer"></select></label>
+        <button class="ghost" id="btnPaste" type="button">Colar</button>
+      </div>
+      <button class="cta sm" id="btnAdd" type="button">ADICIONAR À FILA</button>
+    </div>
+    <div id="queueStats"></div>
+    <div class="q-actions" id="qActions" hidden>
+      <button class="ghost sm" id="btnSelAll">Selecionar todos</button>
+      <button class="ghost sm" id="btnSelPending">Só pendentes</button>
+      <button class="ghost sm danger" id="btnClearDone">Limpar baixados</button>
+    </div>
+    <div id="queue"></div>
   </section>
 
+  <!-- ============ AJUSTES ============ -->
   <section class="view" id="v-settings">
     <h1>Ajustes</h1>
-    <h2>Chave do YouTube</h2>
-    <form id="keyForm" class="form">
-      <label>YouTube Data API v3<input id="ytKey" type="password" autocomplete="off" placeholder="cole a chave (começa com AIza…)"></label>
-      <button class="cta sm" type="submit">Salvar e testar</button>
+    <h2>Canais do Telegram</h2>
+    <p class="note">Canais <b>públicos</b> de futebol que vocês gostam. O app pesquisa o jogador dentro de cada um.</p>
+    <form id="chanForm" class="form">
+      <label>Canal (ex.: @nomedocanal ou t.me/nomedocanal)<input id="chanInput" autocomplete="off" placeholder="@nomedocanal"></label>
+      <button class="cta sm" type="submit">Adicionar canal</button>
     </form>
-    <div id="keyState"></div>
-    <p class="note">A chave fica salva só neste celular. Cada pesquisa gasta ~1% da cota grátis do dia (cerca de 90 pesquisas/dia).</p>
+    <div id="chanList" class="chips" style="margin-top:10px"></div>
+
     <h2>Adicionar jogador</h2>
     <form id="playerForm" class="form">
       <label>Nome<input name="name" required maxlength="60" placeholder="ex.: Pedri"></label>
       <label>Outros nomes (vírgula)<input name="aliases" placeholder="ex.: Pedro González"></label>
       <button class="cta sm" type="submit">Adicionar</button>
     </form>
-    <h2>Como funciona</h2>
-    <p class="note">O app pesquisa vídeos curtos no YouTube Shorts e no Wikimedia Commons, filtra conteúdo impróprio e ordena pelos melhores. TikTok, Instagram e Facebook não permitem pesquisa por apps de terceiros: para eles o app abre a busca oficial de cada um. Para postar no story, use sempre o botão Compartilhar do próprio app da plataforma — o crédito do autor vai junto e não há risco de denúncia.</p>
+
+    <h2>Como baixar sem problema</h2>
+    <ol class="howto">
+      <li><b>Instagram:</b> no Reel, toque no avião de papel → <b>Baixar</b>. O vídeo vem com o @ do criador.</li>
+      <li><b>TikTok:</b> toque em <b>Compartilhar → Salvar vídeo</b>. Vem com o @ do criador.</li>
+      <li><b>Telegram:</b> segure o vídeo → <b>Salvar na galeria</b> (só quando o canal permite).</li>
+      <li>Se não aparecer a opção de baixar, o criador não liberou. Use <b>Adicionar ao story</b>.</li>
+    </ol>
+    <p class="note">Os vídeos das plataformas não passam por filtro automático aqui: confira antes de postar se o conteúdo é adequado.</p>
     <button class="ghost wide danger" id="btnReset">Apagar dados deste celular</button>
   </section>
 </main>
 
 <nav class="tabs three" id="tabs">
   <button data-v="search" class="on"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>Buscar</button>
-  <button data-v="list"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Minha lista<em id="listBadge" hidden></em></button>
+  <button data-v="queue"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Fila<em id="qBadge" hidden></em></button>
   <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ajustes</button>
 </nav>
+
+<div class="actionbar one" id="actionbar" hidden>
+  <button class="cta" id="btnRun">BAIXAR SELECIONADOS</button>
+</div>
 
 <dialog id="modal"><div class="modal-in"><button class="x" id="modalClose" aria-label="Fechar">×</button><div id="modalBody"></div></div></dialog>
 <div id="toast" role="status"></div>
